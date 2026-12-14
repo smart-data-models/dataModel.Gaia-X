@@ -1,52 +1,190 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CPU: 
-      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/CPU/model.yaml#/CPU"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Gaia-X/CPU/swagger.yaml
 info:
-  description:  |
-    Computational processing unit of virtual and physical machines.
   title: CPU
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CPU
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/CPU/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/CPU/examples/example-normalized.jsonld"
+  description: Computational processing unit of virtual and physical machines.
+  version: 0.0.1
+externalDocs:
+  description: CPU data model
+  url: https://github.com/smart-data-models/dataModel.Gaia-X/tree/master/CPU
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCPUEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CPU
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CPU'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Gaia-X/CPU/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPU:id:BMSZ:55859332
+                    type: CPU
+                    dateCreated: '2015-05-04T16:10:32Z'
+                    dateModified: '2008-02-12T00:15:56Z'
+                    source: ''
+                    name: Basic CPU
+                    alternateName: ''
+                    description: ''
+                    dataProvider: ''
+                    owner:
+                    - urn:ngsi-ld:CPU:items:YGYU:19193177
+                    - urn:ngsi-ld:CPU:items:LFVY:28632153
+                    seeAlso:
+                    - ''
+                    location:
+                      type: Point
+                      coordinates:
+                      - 50.8484048
+                      - 4.3671841
+                    address:
+                      streetAddress: Avenue des Arts
+                      addressLocality: Brussels
+                      addressRegion: 'Stay '
+                      addressCountry: Belgium
+                      postalCode: '1210'
+                      postOfficeBoxNumber: ''
+                      streetNr: 6-9
+                      district: ''
+                    areaServed: Europe
+                    cpuArchitecture: x86-32
+                    cpuFlag:
+                    - Carry
+                    smtEnabled: true
+                    numberOfCores: 1
+                    numberOfThreads: 32
+                    baseFrequency: 20
+                    boostFrequency: 40
+                    lastLevelCacheSize: 2
+                    thermalDesignPower: 5
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Gaia-X/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Gaia-X/CPU/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CPU:id:BMSZ:55859332
+                    type: CPU
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2015-05-04T16:10:32Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2008-02-12T00:15:56Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: Basic CPU
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CPU:items:YGYU:19193177
+                      - urn:ngsi-ld:CPU:items:LFVY:28632153
+                    seeAlso:
+                      type: Property
+                      value:
+                      - ''
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 50.8484048
+                        - 4.3671841
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Avenue des Arts
+                        addressLocality: Brussels
+                        addressRegion: 'Stay '
+                        addressCountry: Belgium
+                        postalCode: '1210'
+                        postOfficeBoxNumber: ''
+                        streetNr: 6-9
+                        district: ''
+                    areaServed:
+                      type: Property
+                      value: Europe
+                    cpuArchitecture:
+                      type: Property
+                      value: x86-32
+                    cpuFlag:
+                      type: Property
+                      value:
+                      - Carry
+                    smtEnabled:
+                      type: Property
+                      value: true
+                    numberOfCores:
+                      type: Property
+                      value: 1
+                    numberOfThreads:
+                      type: Property
+                      value: 32
+                    baseFrequency:
+                      type: Property
+                      value: 20
+                      unitCode: Mhz
+                    boostFrequency:
+                      type: Property
+                      value: 40
+                      unitCode: Mhz
+                    lastLevelCacheSize:
+                      type: Property
+                      value: 2
+                    thermalDesignPower:
+                      type: Property
+                      value: 5
+                      unitCode: Wat
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Gaia-X/context.jsonld
+components:
+  schemas:
+    CPU:
+      $ref: https://smart-data-models.github.io/dataModel.Gaia-X/CPU/model.yaml#/CPU
