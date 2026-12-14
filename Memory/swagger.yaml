@@ -1,52 +1,168 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Memory: 
-      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/Memory/model.yaml#/Memory"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Gaia-X/Memory/swagger.yaml
 info:
-  description:  |
-    Details with respect to properties and capabilities of RAM.
   title: Memory
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Memory
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/Memory/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Gaia-X/Memory/examples/example-normalized.jsonld"
+  description: Details with respect to properties and capabilities of RAM.
+  version: 0.0.1
+externalDocs:
+  description: Memory data model
+  url: https://github.com/smart-data-models/dataModel.Gaia-X/tree/master/Memory
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMemoryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Memory
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Memory'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Gaia-X/Memory/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Memory:id:XJWG:82694953
+                    type: Memory
+                    dateCreated: '2024-02-12T22:38:51Z'
+                    dateModified: '2024-04-02T15:33:47Z'
+                    source: ''
+                    name: regular memory
+                    alternateName: ''
+                    description: ''
+                    dataProvider: ''
+                    owner:
+                    - urn:ngsi-ld:Memory:items:HIOM:43953773
+                    seeAlso:
+                    - urn:ngsi-ld:additionalinfo:MKIK:987345
+                    location:
+                      type: Point
+                      coordinates:
+                      - 50.8484048
+                      - 4.3671841
+                    address:
+                      streetAddress: Avenue des Arts
+                      addressLocality: Brussels
+                      addressRegion: 'Stay '
+                      addressCountry: Belgium
+                      postalCode: '1210'
+                      postOfficeBoxNumber: ''
+                      streetNr: 6-9
+                      district: ''
+                    areaServed: europe
+                    memorySize: 16
+                    memoryClass: DDR SDRAM
+                    memoryRank: other
+                    eccEnabled: false
+                    hardwareEncryption: false
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Gaia-X/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Gaia-X/Memory/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Memory:id:XJWG:82694953
+                    type: Memory
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-02-12T22:38:51Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-04-02T15:33:47Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: regular memory
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Memory:items:HIOM:43953773
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:additionalinfo:MKIK:987345
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 50.8484048
+                        - 4.3671841
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Avenue des Arts
+                        addressLocality: Brussels
+                        addressRegion: 'Stay '
+                        addressCountry: Belgium
+                        postalCode: '1210'
+                        postOfficeBoxNumber: ''
+                        streetNr: 6-9
+                        district: ''
+                    areaServed:
+                      type: Property
+                      value: europe
+                    memorySize:
+                      type: Property
+                      value: 16
+                      unitCode: Gb
+                    memoryClass:
+                      type: Property
+                      value: DDR SDRAM
+                    memoryRank:
+                      type: Property
+                      value: other
+                    eccEnabled:
+                      type: Property
+                      value: false
+                    hardwareEncryption:
+                      type: Property
+                      value: false
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Gaia-X/context.jsonld
+components:
+  schemas:
+    Memory:
+      $ref: https://smart-data-models.github.io/dataModel.Gaia-X/Memory/model.yaml#/Memory
